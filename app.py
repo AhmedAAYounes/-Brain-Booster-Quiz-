@@ -5,22 +5,22 @@ import random
 # 1. إعدادات الصفحة
 st.set_page_config(page_title="Brain Booster Trainer", page_icon="🧠", layout="centered")
 
-# --- كود التنسيق المطور (دعم كامل لليمن إلى اليسار + حل مشكلة المود الداكن + ألوان متناسقة) ---
+# --- كود التنسيق (ألوان بيبي بلو + نصوص موسطنة تماماً + دعم المود الداكن) ---
 st.markdown("""
     <style>
-    /* جعل الموقع كاملاً يدعم القراءة من اليمين إلى اليسار */
+    /* جعل محتوى الموقع كله متناسق وفي المنتصف */
     .stApp {
+        align-items: center;
         direction: rtl;
-        text-align: right;
     }
     
-    /* ضبط اتجاه النصوص داخل العناصر والقوائم */
-    p, li, label, span, div {
-        text-align: right !important;
+    /* توسيط جميع النصوص والقوائم والكروت في نص الشاشة */
+    p, li, label, span, div, h3 {
+        text-align: center !important;
         direction: rtl !important;
     }
     
-    /* العناوين الرئيسية */
+    /* العنوان الرئيسي */
     .main-title {
         color: #89CFF0 !important;
         text-align: center !important;
@@ -29,6 +29,7 @@ st.markdown("""
         margin-bottom: 10px !important;
     }
     
+    /* العنوان الفرعي */
     .sub-title {
         color: #5DADE2 !important;
         text-align: center !important;
@@ -37,54 +38,49 @@ st.markdown("""
         margin-bottom: 30px !important;
     }
 
-    /* حل مشكلة المود الداكن: النصوص بداخل الكروت تتكيف مع الخلفية */
+    /* كروت المعلومات التكيفية مع المود الداكن والموسطنة */
     .info-card {
         background-color: rgba(137, 207, 240, 0.15);
         padding: 20px;
         border-radius: 15px;
         border-right: 8px solid #89CFF0;
+        border-left: 8px solid #89CFF0; /* قفل الكارت من الناحيتين لشكل أشيك في النص */
         margin-bottom: 20px;
-        text-align: right;
-        color: inherit !important; /* تجعل الخط يتغير تلقائياً حسب ثيم المستخدم */
+        text-align: center !important;
+        color: inherit !important;
     }
     
     .info-card strong, .info-card b {
         color: #5DADE2 !important;
     }
 
-    /* تنسيق الزرار: موسطن، مقاس مناسب، نص أسود يتغير في الهوفر فقط */
+    /* تنسيق الزراير: موسطنة، نص أسود ثابت، وتقلب أبيض في الهوفر */
     div.stButton {
         text-align: center;
     }
     div.stButton > button:first-child {
         background-color: #89CFF0 !important;
-        color: #000000 !important; /* نص أسود ثابت */
+        color: #000000 !important;
         border: none;
         padding: 0px 30px !important;
         width: auto !important;
-        min-width: 200px;
+        min-width: 220px;
         border-radius: 20px;
         height: 3.5em !important;
         font-size: 18px !important;
         font-weight: 900 !important;
-        margin: 20px auto !important;
+        margin: 15px auto !important;
+        display: inline-block;
     }
     
     div.stButton > button:hover {
         background-color: #5DADE2 !important;
-        color: white !important; /* يقلب أبيض عند الهوفر للحركة التفاعلية */
+        color: white !important;
     }
 
-    /* ضبط اتجاه التابات */
-    div[data-testid="stMarkdownContainer"] {
-        text-align: right;
-    }
-    
-    /* محاذاة النقاط والعلامات (Bullet Points) لتكون على اليمين بشكل صحيح */
-    ul {
-        list-style-position: inside !important;
-        padding-right: 0px !important;
-        text-align: right !important;
+    /* ضبط القوائم المنسدلة لتكون موسطنة */
+    div[data-baseweb="select"] {
+        text-align: center !important;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -97,9 +93,9 @@ st.markdown("---")
 # 3. الأقسام التفاعلية (Tabs)
 tab1, tab2, tab3 = st.tabs(["📚 موسوعة الذاكرة", "🎮 تدريب عملي", "🛠️ خطة عملية لتحسين الذاكرة"])
 
-# --- القسم الأول: موسوعة الذاكرة (معلومات مكثفة وعميقة) ---
+# --- القسم الأول: موسوعة الذاكرة (موسطنة بالكامل) ---
 with tab1:
-    st.markdown("### 📖 حقائق علمية ونقاط حيوية عن الدماغ")
+    st.markdown("<h3 style='color: #5DADE2;'>📖 حقائق علمية ونقاط حيوية عن الدماغ</h3>", unsafe_allow_html=True)
     
     st.markdown("<div class='info-card'><b>1. مرونة الدماغ العصبية (Neuroplasticity):</b><br>أثبتت الأبحاث الحديثة أن الدماغ ليس هيكلاً ثابتاً، بل يمكنه إعادة تشكيل شبكاته العصبية وبناء خلايا جديدة عند الاستمرار في ممارسة التمارين الذهنية وحل المشكلات المعقدة.</div>", unsafe_allow_html=True)
     
@@ -109,120 +105,121 @@ with tab1:
     
     st.markdown("<div class='info-card'><b>4. تأثير قصر الذاكرة (Memory Palace):</b><br>إستراتيجية يونانية قديمة تعتمد على ربط الكلمات أو الأفكار بأماكن مألوفة داخل منزلك. عند تخيل السير في المنزل، يسترجع العقل الصور والبيانات المرتبطة بكل زاوية بكفاءة مذهلة.</div>", unsafe_allow_html=True)
 
-# --- القسم الثاني: التدريب العملي (3 مستويات + 3 ألعاب مختلفة) ---
+# --- القسم الثاني: التدريب العملي القوي (ألعاب غير محدودة + تحكم بالوقت) ---
 with tab2:
-    st.markdown("### 🎮 الألعاب الذهنية التفاعلية")
+    st.markdown("<h3 style='color: #5DADE2;'>🎮 الألعاب التفاعلية القوية وتحديات الذاكرة</h3>", unsafe_allow_html=True)
     
     # اختيار اللعبة
-    game_choice = st.selectbox("اختر اللعبة الافتراضية:", ["لعبة تذكر الأرقام السريعة", "لعبة المتتاليات الحسابية السريعة", "لعبة الكلمات المفقودة"])
+    game_choice = st.selectbox("اختر نوع التحدي الذاكري:", ["تحدي تذكر الأرقام اللانهائي", "تحدي تذكر الجمل الكاملة"])
     
     # اختيار مستوى الصعوبة
-    level = st.radio("اختر مستوى الصعوبة:", ["مبتدئ (سهل)", "متوسط (تحدي)", "محترف (عميق)"], horizontal=True)
+    level = st.radio("اختر مستوى الصعوبة لضبط حجم التحدي:", ["مبتدئ (سهل)", "متوسط (تحدي)", "محترف (عميق)"], horizontal=True)
+    
+    # تحديد وقت ظهور التحدي بالثواني
+    display_time = st.slider("حدد عدد ثواني ظهور التحدي قبل الاختفاء:", min_value=1, max_value=10, value=3)
     
     st.markdown("---")
     
-    # 1. لعبة تذكر الأرقام
-    if game_choice == "لعبة تذكر الأرقام السريعة":
-        st.write("💡 **فكرة اللعبة:** ستظهر لك أرقام وتختفي سريعاً، حاول كتابتها بالترتيب المظبوط.")
+    # بنك الجمل التحدي للعبة الثانية
+    sentences_pool = [
+        "تكنولوجيا التعليم سلاح ذكي لتطوير مهارات الطلاب البرمجية",
+        "الأمن السيبراني يحمي البيانات الرقمية الحساسة من الاختراق الخارجي",
+        "الذكاء الاصطناعي التوليدي يعتمد بالكامل على جودة البيانات الضخمة",
+        "مطور واجهة المستخدم يدمج الإبداع الفني مع مهارات الأكواد البرمجية",
+        "إدارة قواعد البيانات السحابية تتطلب حماية وتشفير عالي الكفاءة",
+        "مهندس الذكاء الاصطناعي يقوم بصياغة أوامر دقيقة للنماذج الذكية",
+        "تصميم تجربة المستخدم يهدف لتسهيل رحلة العميل داخل التطبيق الرقمي",
+        "المرونة العصبية تسمح للعقل البشري ببناء مسارات تفكير جديدة يومياً",
+        "التكرار المتباعد يحمي الذاكرة من السقوط في منحنى النسيان السريع",
+        "قصر الذاكرة هو أسلوب يوناني قديم لربط المعلومات بالخرائط المكانية"
+    ]
+
+    # --- 1. لعبة الأرقام غير المحدودة ---
+    if game_choice == "تحدي تذكر الأرقام اللانهائي":
+        st.write("💡 **فكرة اللعبة:** ستظهر لك أرقام عشوائية متتالية واضحة وتختفي تماماً حسب الثواني التي حددتها، تذكرها واكتبها بالترتيب.")
         
-        # تحديد الإعدادات حسب المستوى
-        count = 3 if "مبتدئ" in level else (5 if "متوسط" in level else 7)
-        duration = 3 if "مبتدئ" in level else (2 if "متوسط" in level else 1)
+        # تحديد عدد الأرقام حسب المستوى
+        num_count = 3 if "مبتدئ" in level else (5 if "متوسط" in level else 8)
         
-        if f'game1_nums' not in st.session_state:
-            st.session_state.game1_nums = [random.randint(10, 99) for _ in range(count)]
+        # توليد سؤال جديد أو الحفاظ على الحالي
+        if 'current_numbers' not in st.session_state:
+            st.session_state.current_numbers = [random.randint(10, 99) for _ in range(num_count)]
             
-        if st.button("ابدأ اللعبة واعرض الأرقام"):
+        col_btn1, col_btn2 = st.columns(2)
+        with col_btn1:
+            show_btn = st.button("ابدأ عرض الأرقام ⏱️")
+        with col_btn2:
+            if st.button("سؤال آخر 🔄"):
+                st.session_state.current_numbers = [random.randint(10, 99) for _ in range(num_count)]
+                st.rerun()
+                
+        if show_btn:
             placeholder = st.empty()
-            nums_str = " - ".join(map(str, st.session_state.game1_nums))
-            placeholder.markdown(f"<h2 style='text-align:center; color:#89CFF0;'>{nums_str}</h2>", unsafe_allow_html=True)
-            time.sleep(duration)
+            nums_str = " - ".join(map(str, st.session_state.current_numbers))
+            placeholder.markdown(f"<h1 style='text-align:center; color:#89CFF0; font-size:60px;'>{nums_str}</h1>", unsafe_allow_html=True)
+            time.sleep(display_time)
             placeholder.empty()
-            st.write("⏱️ انتهى الوقت! اكتب الأرقام الآن بفراغات بينها:")
+            st.info("⏱️ انتهى الوقت! اكتب الأرقام الآن بفراغ (مسافة) بين كل رقمين:")
             
-        user_ans1 = st.text_input("أدخل الأرقام بالترتيب:")
-        if st.button("التحقق من النتيجة"):
-            correct_str = " ".join(map(str, st.session_state.game1_nums))
+        user_ans1 = st.text_input("اكتب سلسلة الأرقام هنا بالترتيب:")
+        
+        if st.button("التحقق من النتيجة ✅"):
+            correct_str = " ".join(map(str, st.session_state.current_numbers))
             if user_ans1.strip() == correct_str:
-                st.success("🎉 إجابة عبقرية! ذاكرتك البصرية ممتازة.")
+                st.success("🎉 أداء جبار وإجابة صحيحة 100%! ذاكرتك البصرية حديدية.")
                 st.balloons()
             else:
-                st.error(f"❌ حاول مرة أخرى، الأرقام كانت: {correct_str}")
-            del st.session_state.game1_nums # لإعادة التوليد تلقائياً المرة القادمة
+                st.error(f"❌ للأسف الإجابة غير دقيقة. السلسلة الصحيحة كانت: {correct_str}")
 
-    # 2. لعبة المتتاليات الحسابية
-    elif game_choice == "لعبة المتتاليات الحسابية السريعة":
-        st.write("💡 **فكرة اللعبة:** حل المسألة الرياضية التالية لتنشيط الفص الجبهي المسؤول عن التركيز.")
+    # --- 2. لعبة الجمل الكاملة ---
+    elif game_choice == "تحدي تذكر الجمل الكاملة":
+        st.write("💡 **فكرة اللعبة:** ستظهر لك جملة كاملة واحترافية، ركز فيها جيداً واكتبها بالكامل دون أي خطأ بعد اختفائها.")
         
-        if 'game2_quest' not in st.session_state:
-            if "مبتدئ" in level:
-                a, b = random.randint(5, 20), random.randint(5, 20)
-                st.session_state.game2_quest = (f"{a} + {b}", a + b)
-            elif "متوسط" in level:
-                a, b, c = random.randint(10, 30), random.randint(5, 15), random.randint(2, 5)
-                st.session_state.game2_quest = (f"({a} - {b}) × {c}", (a - b) * c)
-            else:
-                a, b, c = random.randint(20, 50), random.randint(11, 19), random.randint(6, 9)
-                st.session_state.game2_quest = (f"({a} × {c}) + {b}", (a * c) + b)
+        if 'current_sentence' not in st.session_state:
+            st.session_state.current_sentence = random.choice(sentences_pool)
+            
+        col_btn3, col_btn4 = st.columns(2)
+        with col_btn3:
+            show_sentence_btn = st.button("ابدأ عرض الجملة ⏱️")
+        with col_btn4:
+            if st.button("جملة أخرى 🔄"):
+                st.session_state.current_sentence = random.choice(sentences_pool)
+                st.rerun()
                 
-        st.markdown(f"### المسألة: <span style='color:#89CFF0;'>{st.session_state.game2_quest[0]}</span>", unsafe_allow_html=True)
-        user_ans2 = st.number_input("اكتب الناتج الصحيح هنا:", value=0)
-        
-        if st.button("تحقق من الحل الرياضي"):
-            if user_ans2 == st.session_state.game2_quest[1]:
-                st.success("🎉 حل رياضي سليم ومثالي! دقة تركيزك عالية.")
-            else:
-                st.error(f"❌ الإجابة الصحيحة هي: {st.session_state.game2_quest[1]}")
-            del st.session_state.game2_quest
-
-    # 3. لعبة الكلمات المفقودة
-    elif game_choice == "لعبة الكلمات المفقودة":
-        st.write("💡 **فكرة اللعبة:** اقرأ الجملة وسنخفيها بعد ثوانٍ، وعليك كتابة الكلمة المفقودة.")
-        
-        words_pool = [
-            ("تكنولوجيا التعليم سلاح ذكي لتطوير المهارات", "التعليم"),
-            ("الأمن السيبراني يحمي البيانات الرقمية من الاختراق", "السيبراني"),
-            ("الذكاء الاصطناعي يعتمد على البيانات الضخمة", "الاصطناعي")
-        ]
-        
-        if 'game3_pick' not in st.session_state:
-            st.session_state.game3_pick = random.choice(words_pool)
-            
-        duration3 = 4 if "مبتدئ" in level else (2 if "متوسط" in level else 1)
-        
-        if st.button("عرض الجملة السحرية"):
+        if show_sentence_btn:
             placeholder = st.empty()
-            placeholder.markdown(f"<h3 style='text-align:center; color:#5DADE2;'>{st.session_state.game3_pick[0]}</h3>", unsafe_allow_html=True)
-            time.sleep(duration3)
+            placeholder.markdown(f"<div style='background-color:rgba(137, 207, 240, 0.1); padding:15px; border-radius:10px;'><h3 style='text-align:center; color:#5DADE2;'>{st.session_state.current_sentence}</h3></div>", unsafe_allow_html=True)
+            time.sleep(display_time)
             placeholder.empty()
-            st.write("⏱️ اختفت الجملة!")
+            st.info("⏱️ اختفت الجملة السحرية! اكتبها الآن بالكامل وبنفس الحروف:")
             
-        user_ans3 = st.text_input("ما هي الكلمة التي كانت موجودة في الجملة؟")
-        if st.button("تحقق من الكلمة"):
-            if user_ans3.strip() == st.session_state.game3_pick[1]:
-                st.success("🎉 مذهل! استدعاء الذاكرة النصية عندك رائع.")
+        user_ans2 = st.text_input("اكتب الجملة الكاملة هنا:")
+        
+        if st.button("التحقق من الجملة ✅"):
+            if user_ans2.strip() == st.session_state.current_sentence:
+                st.success("🎉 عبقري! استدعاء الذاكرة النصية والتركيز عندك في أعلى مستوياته.")
+                st.balloons()
             else:
-                st.error(f"❌ الكلمة الصحيحة المطلوبة كانت: {st.session_state.game3_pick[1]}")
-            del st.session_state.game3_pick
+                st.error(f"❌ هناك اختلاف في الحروف أو الكلمات. الجملة الأصلية كانت:\n\n ({st.session_state.current_sentence})")
 
-# --- القسم الثالث: خطة عملية متكاملة (خانات إضافية وموسعة) ---
+# --- القسم الثالث: خطة عملية متكاملة (موسطنة بالكامل) ---
 with tab3:
-    st.markdown("### 🛠️ البروتوكول التطبيقي الشامل لهزيمة النسيان")
+    st.markdown("<h3 style='color: #5DADE2;'>🛠️ البروتوكول التطبيقي الشامل لهزيمة النسيان</h3>", unsafe_allow_html=True)
     
     col1, col2 = st.columns(2)
     
     with col1:
         st.markdown("<div class='info-card'><b>🍎 التغذية الذكية (Brain Foods):</b><br>احرص على إدخال أوميجا 3 (الموجود في عين الجمل والأسماك)، ومضادات الأكسدة مثل التوت والبروكلي، والكركم لحماية الخلايا العصبية من الأكسدة.</div>", unsafe_allow_html=True)
         st.markdown("<div class='info-card'><b>😴 هندسة وعمق النوم:</b><br>أثناء النوم العميق، يقوم المخ بتشغيل نظام تنظيف للتخلص من البروتينات السامة وتثبيت الروابط العصبية. النوم من 7-8 ساعات ليلاً أساسي جداً.</div>", unsafe_allow_html=True)
-        st.markdown("<div class='info-card'><b>💧 مستويات الهيدرة (شرب الماء):</b><br>يتكون الدماغ من حوالي 75% من الماء. نقص الجفاف الخفيف يسبب تشتت فوري وضبابية ذهنية وضغف في الذاكرة قصيرة المدى.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='info-card'><b>💧 مستويات الهيدرة (شرب الماء):</b><br>يتكون الدماغ من حوالي 75% من الماء. نقص الجفاف الخفيف يسبب تشتت فوري وضبابية ذهنية وضعف في الذاكرة قصيرة المدى.</div>", unsafe_allow_html=True)
     
     with col2:
         st.markdown("<div class='info-card'><b>🧩 التحديات الذهنية المستمرة:</b><br>احرص على بناء مسارات عصبية جديدة دائماً عن طريق تعلم لغة جديدة، أو حفظ نصوص، أو التدرب على البرمجة، أو العزف على آلة موسيقية.</div>", unsafe_allow_html=True)
         st.markdown("<div class='info-card'><b>🧘 إدارة هرمونات التوتر:</b><br>ارتفاع هرمون الكورتيزول الناتج عن الضغط المستمر يتلف خلايا منطقة 'الهيبوكامبس' (المسؤول الأول عن الذاكرة). مارس التأمل أو المشي.</div>", unsafe_allow_html=True)
-        st.markdown("<div class='info-card'><b>🏋️ الرياضة وتحسين تدفق الدم:</b><br>التمارين الهوائية كالمشي السريع والجرى تزيد من حجم الهيبوكامبس وتعمل على ضخ الأكسجين مباشرة لخلايا التفكير.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='info-card'><b>🏋️ الرياضة وتحسين تدفق الدم:</b><br>التمارين الهوائية كالمشي السريع والجري تزيد من حجم الهيبوكامبس وتعمل على ضخ الأكسجين مباشرة لخلايا التفكير.</div>", unsafe_allow_html=True)
 
     st.markdown("---")
-    st.markdown("### 📅 جدول خوارزمية المراجعة المتباعدة:")
+    st.markdown("<h3 style='color: #89CFF0; text-align: center;'>📅 جدول خوارزمية المراجعة المتباعدة:</h3>", unsafe_allow_html=True)
     st.table({
         "المراجعة المطلوبة": ["المراجعة الأولى", "المراجعة الثانية", "المراجعة الثالثة", "المراجعة الرابعة"],
         "التوقيت المثالي بعد الحفظ": ["بعد ساعة واحدة", "بعد يوم واحد (24 ساعة)", "بعد أسبوع واحد", "بعد شهر واحد"],
@@ -231,4 +228,4 @@ with tab3:
 
 # 4. التذييل
 st.markdown("---")
-st.caption("تم تطوير 'مدرب الذاكرة الذكي' كنموذج تفاعلي احترافي - تكنولوجيا التعليم 2026")
+st.caption("تم تطوير 'مدرب الذاكرة الذكي' كنموذج تفاعلي متقدم لطلاب تكنولوجيا التعليم - 2026")
